@@ -7,7 +7,8 @@
 
   <!-- Favicon -->
   <link href="faviconTCI.png" rel="icon">
-
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#37517e">
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -244,7 +245,9 @@
               <img src="https://flagcdn.com/w20/gb.png" width="18" alt="EN"> EN
             </button>
           </div>
-
+  <button id="install-app-btn" class="btn btn-sm btn-success fw-bold px-3 shadow-sm rounded-pill d-none">
+  <i class="bi bi-download"></i> <span data-i18n="install-btn">Cài đặt App</span>
+</button>
           <button id="logout-btn" class="btn btn-sm btn-light border fw-bold text-danger px-3 shadow-sm hover-shadow bg-white rounded-pill">
             <i class="bi bi-box-arrow-right"></i> <span data-i18n="logout-btn">Đăng xuất</span>
           </button>
@@ -583,6 +586,7 @@
             "err-credentials": "Tài khoản hoặc mật khẩu không chính xác.",
             "err-generic": "Có lỗi xảy ra, vui lòng thử lại!",
             "btn-loading": "Đang xử lý...",
+          "install-btn": "Cài đặt App",
             "footer-text": "Bản quyền © thuộc về Thai Corp International (Vietnam) Co., Ltd. Bảo lưu mọi quyền."
         },
         en: {
@@ -623,6 +627,7 @@
             "err-credentials": "Invalid email or password.",
             "err-generic": "An error occurred, please try again!",
             "btn-loading": "Processing...",
+          "install-btn": "Install App",
             "footer-text": "Copyright © by Thai Corp International (Vietnam) Co., Ltd. All rights reserved."
         }
       };
@@ -798,6 +803,46 @@
       }
 
       fetchGoogleSheetData();
+      // Đăng ký Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.error('Lỗi đăng ký Service Worker:', err);
+    });
+  });
+}
+
+// Xử lý nút cài đặt ra màn hình chính
+let deferredPrompt;
+const installBtn = document.getElementById('install-app-btn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  // Ngăn trình duyệt tự bật thông báo mặc định
+  e.preventDefault();
+  deferredPrompt = e;
+  // Hiển thị nút Cài đặt App
+  if (installBtn) {
+    installBtn.classList.remove('d-none');
+  }
+});
+
+if (installBtn) {
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installBtn.classList.add('d-none');
+    }
+    deferredPrompt = null;
+  });
+}
+
+// Ẩn nút sau khi đã cài đặt thành công
+window.addEventListener('appinstalled', () => {
+  if (installBtn) installBtn.classList.add('d-none');
+  deferredPrompt = null;
+});
     })(); 
   </script>
 </body>
