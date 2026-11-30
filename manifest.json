@@ -1,0 +1,21 @@
+{
+  "name": "Hệ thống Báo cáo - TCIVN",
+  "short_name": "TCIVN Reports",
+  "start_url": "./index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#37517e",
+  "theme_color": "#37517e",
+  "icons": [
+    {
+      "src": "faviconTCI.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "faviconTCI.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
