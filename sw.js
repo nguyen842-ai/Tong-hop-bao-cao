@@ -7,6 +7,5 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Giữ kết nối mạng trực tiếp cho dữ liệu báo cáo luôn mới nhất
-  event.respondWith(fetch(event.request));
+  // Để trống để trình duyệt tự tải trực tiếp từ mạng, không can thiệp và không gây lỗi
 });
